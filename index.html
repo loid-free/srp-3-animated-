@@ -4,21 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SRP NEXUS | Premium Portfolio & Services</title>
-    <meta name="description" content="SRP NEXUS — Engineering digital systems, trading strategies & future-ready solutions. Web development, professional editing, and algorithmic trading.">
+    <meta name="description" content="SRP NEXUS — Building scalable systems for modern businesses. Expert web development, professional video editing, and algorithmic trading solutions.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800;900&family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
 </head>
 <body>
 
-    <!-- ========== LOADER ========== -->
     <div id="loader" class="loader-wrapper">
         <div class="loader-content">
             <h1 class="loader-text">NEXUS</h1>
             <div class="loader-line"></div>
         </div>
     </div>
+
+    <!-- ========== SCROLL PROGRESS ========== -->
+    <div id="scroll-progress"></div>
 
     <!-- ========== NAVBAR ========== -->
     <nav class="navbar" id="navbar">
@@ -44,22 +50,50 @@
     <main>
 
     <!-- ========== HERO ========== -->
-    <section id="hero" class="hero-section fade-in">
+    <section id="hero" class="hero-section">
         <div class="hero-bg-image"></div>
         <div class="hero-bg-glow"></div>
         <div class="hero-bg-glow glow-2"></div>
         <div class="hero-noise"></div>
+        
+        <!-- Background Sparks -->
+        <div class="spark spark-1"></div>
+        <div class="spark spark-2"></div>
 
-        <div class="container hero-content text-center">
-            <div class="status-badge">
-                <span class="status-dot"></span> Available for projects
+        <div class="container hero-layout-grid">
+            <div class="hero-content">
+                <div class="status-badge">
+                    <span class="status-dot"></span> Available for projects
+                </div>
+                <h1 class="hero-title">
+                    <span class="reveal-text">Building</span> 
+                    <span class="reveal-text highlight-word">Scalable Systems</span> 
+                    <span class="reveal-text">for</span> 
+                    <span class="reveal-text highlight-word">Modern Businesses</span>
+                </h1>
+                <p class="hero-subtitle">Bridging analytical rigor with state-of-the-art web architectures, professional editing, and high-performance trading strategies.</p>
+                <div class="hero-ctas">
+                    <a href="#portfolio" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Start a Project</a>
+                </div>
             </div>
-            <h1 class="hero-title">Engineering <span class="gradient-text">Systems.</span><br>Mastering <span class="gradient-text">Markets.</span></h1>
-            <p class="hero-subtitle">Bridging analytical rigor with state-of-the-art web architectures, professional editing, and high-performance trading strategies.</p>
-            <div class="hero-ctas">
-                <a href="#portfolio" class="btn btn-primary">Explore My Work</a>
-                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            <div class="hero-visual">
+                <div class="visual-container glass-panel">
+                    <div class="orb-main"></div>
+                    <div class="orb-orbit orbit-1">
+                        <span class="ring-info ring-1">FRONTEND</span>
+                        <span class="ring-info ring-2">BACKEND</span>
+                    </div>
+                    <div class="orb-orbit orbit-2">
+                        <span class="ring-info ring-3">ANALYTICS</span>
+                        <span class="ring-info ring-4">SYSTEMS</span>
+                    </div>
+                    <div class="tech-tag tag-web">Web</div>
+                    <div class="tech-tag tag-code">Systems</div>
+                    <div class="tech-tag tag-trade">Trading</div>
+                </div>
             </div>
+
             <div class="hero-scroll-indicator">
                 <span>Scroll</span>
                 <div class="scroll-line"></div>
@@ -141,6 +175,8 @@
 
     <!-- ========== SERVICES & PRICING ========== -->
     <section id="services" class="services-section slide-up">
+        <div class="spark spark-3"></div>
+        <div class="spark spark-5"></div>
         <div class="container">
             <div class="section-header text-center">
                 <div class="section-tag">03 // Services</div>
@@ -163,9 +199,8 @@
                         <li>Deployment & Hosting Setup</li>
                     </ul>
                     <div class="pricing-block">
-                        <span class="price-label">Starting at</span>
-                        <span class="price-value">₹3,000 — ₹10,000</span>
-                        <span class="price-note">Depends on design complexity & scope</span>
+                        <span class="price-value">Flexible Pricing</span>
+                        <span class="price-note">Designed around your project needs</span>
                     </div>
                     <a href="#contact" class="btn btn-primary btn-full">Get a Quote</a>
                 </div>
@@ -261,7 +296,7 @@
 
             <div class="portfolio-grid">
                 <!-- Sampoorna -->
-                <a href="https://loid-free.github.io/sampoorna-restaurant/" target="_blank" class="portfolio-card glass-panel hover-lift">
+                <a href="https://sampoorna-restaurant.vercel.app" target="_blank" class="portfolio-card glass-panel hover-lift">
                     <div class="portfolio-img-wrap">
                         <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop" alt="Sampoorna Restaurant" loading="lazy">
                         <div class="portfolio-overlay">
@@ -290,6 +325,25 @@
                     <div class="portfolio-info">
                         <h3>Maxx Fitness Studio</h3>
                         <p>High-energy fitness studio website with bold visuals, membership plans, and dynamic UI.</p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">HTML</span>
+                            <span class="tech-badge">CSS</span>
+                            <span class="tech-badge">JavaScript</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Maaha Dental Clinic -->
+                <a href="https://maha-dental.vercel.app" target="_blank" class="portfolio-card glass-panel hover-lift">
+                    <div class="portfolio-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=800&auto=format&fit=crop" alt="Maaha Dental Clinic" loading="lazy">
+                        <div class="portfolio-overlay">
+                            <span>View Live ↗</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>Maaha Dental Clinic</h3>
+                        <p>Modern, patient-first dental clinic website with 24/7 emergency care and high-conversion booking system.</p>
                         <div class="tech-stack">
                             <span class="tech-badge">HTML</span>
                             <span class="tech-badge">CSS</span>
@@ -329,6 +383,8 @@
 
     <!-- ========== FAQ ========== -->
     <section id="faq" class="faq-section slide-up">
+        <div class="spark spark-4"></div>
+        <div class="spark spark-6"></div>
         <div class="container">
             <div class="section-header text-center">
                 <div class="section-tag">06 // Queries</div>
@@ -342,7 +398,7 @@
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">How does your pricing work for web development?</button>
-                    <div class="faq-answer"><p>Pricing starts at ₹3,000 for a clean single-page site and can go up to ₹10,000+ for multi-page, feature-rich platforms. The final cost depends on design complexity, number of pages, and specific requirements.</p></div>
+                    <div class="faq-answer"><p>We offer flexible pricing designed around your specific project needs. The final cost depends on design complexity, number of pages, and specific requirements. Contact us for a custom quote.</p></div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">What editing services do you offer?</button>
@@ -394,6 +450,34 @@
                         <h3>Telegram</h3>
                         <p>Direct Message</p>
                         <span>@S_R_P77</span>
+                    </div>
+                    <div class="card-arrow">↗</div>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/919025630260" target="_blank" class="contact-card whatsapp-card">
+                    <div class="card-glow"></div>
+                    <div class="contact-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.56 4.142 1.54 5.88L0 24l6.305-1.654A11.953 11.953 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.94 0-3.757-.548-5.305-1.5l-.38-.225-3.944 1.035 1.054-3.85-.247-.393A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                    </div>
+                    <div class="contact-details">
+                        <h3>WhatsApp</h3>
+                        <p>Instant Message</p>
+                        <span>+91 90256 30260</span>
+                    </div>
+                    <div class="card-arrow">↗</div>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:suiiitraders777@gmail.com" target="_blank" class="contact-card gmail-card">
+                    <div class="card-glow"></div>
+                    <div class="contact-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Email Me</h3>
+                        <p>Project Inquiries</p>
+                        <span>suiiitraders777@gmail.com</span>
                     </div>
                     <div class="card-arrow">↗</div>
                 </a>
